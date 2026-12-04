@@ -8,8 +8,8 @@ function love.conf(t)
 
     t.window.title = "Demo"             -- 窗口标题；优先于 t.title。
     t.window.icon = nil                 -- 窗口图标文件路径；nil 表示使用默认图标。
-    t.window.width = 800                -- 窗口初始宽度（像素）。
-    t.window.height = 600               -- 窗口初始高度（像素）。
+    t.window.width = 1200                -- 窗口初始宽度（像素）。
+    t.window.height = 800               -- 窗口初始高度（像素）。
     t.window.x = nil                    -- 窗口初始横坐标；nil 表示由系统决定。
     t.window.y = nil                    -- 窗口初始纵坐标；nil 表示由系统决定。
     t.window.minwidth = 1               -- 窗口最小宽度（像素）。

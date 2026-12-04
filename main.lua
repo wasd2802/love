@@ -1,60 +1,79 @@
-vector = require("lib.brinevector")
-camera = require("lib.camera")
-class = require("lib.class")
-瓦片 = require("lib.瓦片")
-obj = require("lib.obj")
+local vector = require("lib.brinevector")
+local camera = require("lib.camera")
+local 瓦片 = require("lib.瓦片")
+local obj = require("lib.obj")
 
-local 地图 = {
-    瓦片 = {
-        {
-            纹理 = "data/图片/瓦片.png",
-            位置 = vector(0, 0),
-            旋转 = 0,
-            大小 = 1,
-            碰撞 = {
-                类型 = "方形",
-                宽高 = vector(64, 64),
-            }
-        },
-        {
-            纹理 = "data/图片/球.png",
-            位置 = vector(0, 0),
-            旋转 = 0,
-            大小 = 1,
-            碰撞 = {
-                类型 = "圆形",
-                半径 = 32,
-            }
+local 相机 = camera.new(600, 400)
+local 鼠标
+
+local T = {
+    {
+        纹理 = "data/图片/瓦片.png",
+        位置 = vector(0, 0),
+        旋转 = 0,
+        大小 = 1,
+        碰撞 = {
+            "方形",
+            {64, 64} -- 宽高
         }
     },
-    地图宽高 = vector(10, 3),
-    瓦片宽高 = vector(64, 64),
-    地图 = {
-        { 1, 2, 1, 1, 0, 0, 0, 1, 1, 2 },
-        { 1, 1, 1, 1, 1, 0, 1, 1, 2, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 2, 1, 1 }
-    }
+    {
+        纹理 = "data/图片/球.png",
+        位置 = vector(0, 0),
+        旋转 = 0,
+        大小 = 0.62,
+        碰撞 = {
+            "圆形",
+            52 -- 半径
+        }
+    },
+    {
+        纹理 = "data/图片/球.png",
+        位置 = vector(0, 0),
+        旋转 = 0,
+        大小 = 0.62,
+        碰撞 = nil -- 无碰撞
+    },
 }
 
+local 地图 = {
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
+    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
+    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1 },
+    { 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
+    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
+    { 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+}
+
+local 地图宽高 = vector(24, 12)
+local 瓦片宽高 = vector(64, 64)
+
 function love.load()
-    角色纹理 = love.graphics.newImage("data/图片/球.png")
-    角色 = obj:new(1, vector(0, 0), 0, 1, { 类型 = "方形", 宽高 = vector(64, 64) })
+    瓦片:load(T, 地图, 地图宽高, 瓦片宽高)
+    local 角色纹理 = love.graphics.newImage("data/图片/球.png")
+    鼠标 = obj:new(vector(0, 0), 0, 1, 角色纹理, { 类型 = "圆形", 半径 = 4 })
 end
 
 function love.update(dt)
-    角色.位置 = vector(love.mouse.getPosition())
+    鼠标.位置.x, 鼠标.位置.y = 相机:mousePosition()
+    瓦片:update(dt)
+    相机:lockPosition(0, 0, camera.smooth.damped(6))
 end
 
 function love.draw()
-    角色:draw(1, 角色纹理)
-    obj:drawAll()
+    相机:draw(function()
+        瓦片:debug(相机)
+        瓦片:drawAll(相机)
+        鼠标:debug(相机)
+        obj:drawAll()
+    end)
 
     love.graphics.print(love.timer.getFPS(), 20, 20)
-end
-
-function love.keyboard.isDown(key)
-    print(key)
-    if key == "A" then
-        角色:free()
-    end
+    love.graphics.print(tostring(瓦片:地图碰撞(鼠标)), 20, 40)
 end
